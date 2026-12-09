@@ -1,0 +1,6 @@
+config {
+  type: "declaration",
+  database: "gcp-project-2-511512",
+  schema: "silver",
+  name: "appointments"
+}

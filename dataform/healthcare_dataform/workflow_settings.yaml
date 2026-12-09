@@ -1,0 +1,7 @@
+dataformCoreVersion: 3.1.3
+
+defaultProject: gcp-project-2-511512
+defaultLocation: US
+
+defaultDataset: healthcare_dataform
+defaultAssertionDataset: healthcare_dataform

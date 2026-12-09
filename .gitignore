@@ -1,0 +1,56 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+airflow-venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+service-account*.json
+*service_account*.json
+application_default_credentials.json
+.df-credentials.json
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Test files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+
+# Generated data
+data/processed/
+data/rejected/
+data/temp/
+data/output/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

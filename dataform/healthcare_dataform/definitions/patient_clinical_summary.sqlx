@@ -1,0 +1,49 @@
+config {
+  type: "table",
+  schema: "healthcare_dataform",
+  name: "patient_clinical_summary",
+  description: "Patient-level clinical summary generated using Dataform",
+  tags: ["healthcare", "gold", "patient_summary"]
+}
+
+WITH encounter_metrics AS (
+  SELECT
+    patient_id,
+    COUNT(*) AS total_encounters,
+    COUNTIF(UPPER(encounter_status) = 'COMPLETED') AS completed_encounters
+  FROM ${ref("patient_encounters")}
+  GROUP BY patient_id
+),
+
+lab_metrics AS (
+  SELECT
+    patient_id,
+    COUNT(*) AS total_lab_tests,
+    COUNTIF(UPPER(result_status) = 'ABNORMAL') AS abnormal_lab_tests
+  FROM ${ref("lab_results")}
+  GROUP BY patient_id
+)
+
+SELECT
+  p.patient_id,
+  p.first_name,
+  p.last_name,
+  p.gender,
+  p.date_of_birth,
+  DATE_DIFF(CURRENT_DATE(), p.date_of_birth, YEAR) AS patient_age,
+  p.city,
+  p.hospital_id,
+  p.registration_date,
+  COALESCE(e.total_encounters, 0) AS total_encounters,
+  COALESCE(e.completed_encounters, 0) AS completed_encounters,
+  COALESCE(l.total_lab_tests, 0) AS total_lab_tests,
+  COALESCE(l.abnormal_lab_tests, 0) AS abnormal_lab_tests,
+  CURRENT_TIMESTAMP() AS dataform_processed_timestamp
+
+FROM ${ref("patient_master")} p
+
+LEFT JOIN encounter_metrics e
+  ON p.patient_id = e.patient_id
+
+LEFT JOIN lab_metrics l
+  ON p.patient_id = l.patient_id

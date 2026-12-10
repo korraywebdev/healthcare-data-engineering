@@ -26,44 +26,57 @@ The solution follows a layered data architecture and demonstrates practical data
 - Use Dataform for SQL-based data transformations.
 - Optimize cloud resource usage and control costs.
 
-## 3. Architecture
+## 3. End-to-End Architecture
 
 ```mermaid
 flowchart TD
-    A[Synthetic Healthcare Data] --> B[Batch Pipelines]
-    C[Pub/Sub Events] --> D[Dataflow Streaming Pipelines]
 
-    B --> E[PySpark]
-    D --> F[Apache Beam]
+    subgraph SOURCES["Data Sources"]
+        A["Synthetic Healthcare CSV Files"]
+        B["Google Cloud Pub/Sub Events"]
+    end
 
-    E --> G[BigQuery Silver]
+    subgraph PROCESSING["Data Processing"]
+        C["PySpark Batch Pipelines"]
+        D["Apache Beam Streaming Pipelines"]
+        E["Google Cloud Dataflow"]
+    end
+
+    subgraph STORAGE["Google BigQuery"]
+        F["Silver Layer - Validated Data"]
+        G["Gold Layer - Analytical Tables"]
+        H["Healthcare Audit Dataset"]
+        I["Healthcare Dataform Dataset"]
+    end
+
+    subgraph ORCHESTRATION["Workflow Orchestration and Quality"]
+        J["Apache Airflow - 8 DAGs"]
+        K["Data Quality - 22 Rules"]
+        L["NRT Monitoring"]
+        M["Dataform Core"]
+    end
+
+    A --> C
+    C --> F
+
+    B --> E
+    E --> D
+    D --> F
+
     F --> G
+    F --> M
+    M --> I
 
-    G --> H[BigQuery Gold]
-    G --> I[Dataform]
-    I --> J[Healthcare Dataform Dataset]
+    J -.-> C
+    J -.-> G
+    J -.-> K
+    J -.-> L
+    J -.-> M
 
-    H --> K[Analytics and Reporting]
-
-    L[Apache Airflow] --> B
-    L --> D
-    L --> I
-    L --> M[Data Quality and Monitoring]
-
-    M --> N[Healthcare Audit Dataset]
-```
-
-### Architecture Components
-
-| Layer | Technology | Responsibility |
-|---|---|---|
-| Source | CSV files and Pub/Sub | Healthcare data ingestion |
-| Processing | PySpark and Apache Beam | Data cleansing and transformation |
-| Storage | Google Cloud Storage | Dataflow staging and temporary storage |
-| Data Warehouse | BigQuery | Structured healthcare data storage |
-| Transformation | BigQuery SQL and Dataform | Analytical transformations |
-| Orchestration | Apache Airflow | Pipeline scheduling and execution |
-| Monitoring | BigQuery Audit Tables | Execution tracking and quality monitoring |
+    C --> H
+    D --> H
+    K --> H
+    L --> H
 
 ## 4. Technology Stack
 

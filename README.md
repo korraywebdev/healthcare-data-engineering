@@ -298,14 +298,28 @@ Cost management was considered throughout implementation.
 
 ## 14. Repository Structure
 
+## Project Structure
+
 ```text
 healthcare-data-engineering/
 │
-├── config/
 ├── data/
-│   ├── source/
-│   ├── processed/
-│   └── rejected/
+│   └── source/
+│       ├── appointments/
+│       ├── encounters/
+│       ├── labs/
+│       ├── medications/
+│       └── patients/
+│
+├── dags/
+│   ├── dag_patient_data_ingestion.py
+│   ├── dag_patient_master_transformation.py
+│   ├── dag_patient_encounter_processing.py
+│   ├── dag_lab_results_processing.py
+│   ├── dag_medication_data_processing.py
+│   ├── dag_healthcare_nrt_monitoring.py
+│   ├── dag_healthcare_data_quality.py
+│   └── dag_healthcare_dataform_execution.py
 │
 ├── dataform/
 │   └── healthcare_dataform/
@@ -313,31 +327,25 @@ healthcare-data-engineering/
 │       └── workflow_settings.yaml
 │
 ├── docs/
-│
-├── logs/
+│   ├── architecture.md
+│   ├── pipeline_documentation.md
+│   ├── airflow_dag_documentation.md
+│   ├── data_quality_and_audit.md
+│   ├── dataform_documentation.md
+│   └── setup_and_execution_guide.md
 │
 ├── pipelines/
 │   ├── batch/
-│   └── streaming/
+│   └── nrt/
 │
 ├── scripts/
 │
 ├── sql/
-│   ├── gold_patient_summary.sql
-│   ├── gold_department_performance.sql
-│   ├── gold_hospital_daily_metrics.sql
-│   ├── gold_lab_test_summary.sql
-│   ├── gold_medication_usage_summary.sql
-│   ├── gold_appointment_summary.sql
-│   ├── healthcare_nrt_monitoring.sql
-│   └── healthcare_data_quality_checks.sql
-│
-├── tests/
 │
 ├── utils/
 │   └── audit_logger.py
 │
-├── test_spark.py
+├── .gitignore
 └── README.md
 ```
 

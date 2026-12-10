@@ -296,6 +296,29 @@ Cost management was considered throughout implementation.
 - Used small synthetic datasets.
 - Monitored BigQuery storage and cloud resources.
 
+## Airflow DAG Execution Evidence
+
+The project includes eight Airflow DAGs for batch processing, data quality,
+Dataform execution, and real-time pipeline monitoring.
+
+The screenshot below shows the Airflow DAG overview.
+
+![Airflow DAG Overview](docs/images/airflow-dags-overview.png)
+
+## BigQuery Data Warehouse Evidence
+
+### Silver Layer – Validated Healthcare Data
+
+The Silver layer contains cleaned, deduplicated, and validated healthcare records.
+
+![BigQuery Silver Tables](docs/images/bigquery-silver-tables.png)
+
+### Gold Layer – Analytical Data
+
+The Gold layer contains business-ready analytical tables for healthcare reporting and insights.
+
+![BigQuery Gold Tables](docs/images/bigquery-gold-tables.png)
+
 ## 14. Repository Structure
 
 ## Project Structure
